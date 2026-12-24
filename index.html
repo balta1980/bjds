@@ -1,54 +1,347 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scorer</title>
-    <style>
-        .logo {
-    width: 50px;   /* Ancho fijo */
-    height: auto;   /* Mantener proporción */
-}
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333333;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        h3 {
-            color: #2c3e50;
-            border-bottom: 2px solid #eeeeee;
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-        }
-        h4 {
-            color: #34495e;
-            margin-top: 30px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-        ul {
-            margin-bottom: 15px;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        strong {
-            color: #1a1a1a;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BJDS | Aplicaciones para Android</title>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0066ff;
+      --primary-hover: #0052cc;
+      --accent-green: #10b981;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fondo decorativo sutil superior */
+    .hero-wrapper {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Encabezado / Hero */
+    header {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+
+    .brand-logo-box {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 20px;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 102, 255, 0.1);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Sección de Apps */
+    main {
+      flex: 1;
+      padding: 56px 0 72px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 36px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .app-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Ajuste sutil para el logo blanco de Chronav */
+    .app-icon.chronav img {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .app-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .app-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .tag-chronav {
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+    }
+
+    .tag-scorer {
+      background: rgba(0, 102, 255, 0.1);
+      color: #0369a1;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .features {
+      list-style: none;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 28px;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .features li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features li:last-child {
+      margin-bottom: 0;
+    }
+
+    .features li::before {
+      content: "✓";
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
 
-    <h1><img src="scorerGrande.png" alt="Logo de Scorer" class="logo">   Scorer, the score app</h1>
-    <p>Program for register game scores</p>
+  <div class="hero-wrapper">
+    <div class="container">
+      <header>
+        <div class="brand-logo-box">
+          <!-- Logo de tu marca personal BJDS -->
+          <img src="Gemini_Generated_Image_c6a733f714abe52f_2.png" alt="Logo BJDS" />
+        </div>
+        <span class="badge">Desarrollador en Google Play</span>
+        <h1>BJDS</h1>
+        <p class="subtitle">
+          Aplicaciones móviles prácticas, rápidas y bien diseñadas para el día a día y la productividad.
+        </p>
+      </header>
+    </div>
+  </div>
 
+  <main class="container">
+    <h2 class="section-title">Mis Aplicaciones</h2>
+
+    <div class="apps-grid">
+      <!-- Tarjeta: Chronav -->
+      <article class="app-card">
+        <div class="app-icon chronav">
+          <img src="chronavLogo.jpg" alt="Logo de Chronav" />
+        </div>
+        <h3 class="app-name">Chronav</h3>
+        <span class="app-tag tag-chronav">Productividad · Tiempos</span>
+        <p class="app-desc">
+          Cronómetro y herramienta de estudio de tiempos pensada para registrar tomas con precisión, analizar tendencias y tomar decisiones con datos claros.
+        </p>
+        <ul class="features">
+          <li>Registro de vueltas y notas por tiempo</li>
+          <li>Gráficos y estadísticas de rendimiento</li>
+          <li>Exportación de datos en formato .CSV</li>
+        </ul>
+        <!-- Reemplaza el href con el enlace real de Chronav en Google Play -->
+        <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Ver en Google Play
+        </a>
+      </article>
+
+      <!-- Tarjeta: Scorer -->
+      <article class="app-card">
+        <div class="app-icon">
+          <img src="scorerGrande.jpg" alt="Logo de Scorer" />
+        </div>
+        <h3 class="app-name">Scorer</h3>
+        <span class="app-tag tag-scorer">Juegos · Anotador</span>
+        <p class="app-desc">
+          Anotador digital para tus partidas de dominó y juegos de cartas. Olvídate del papel y lleva el control de puntos de forma ágil y clara.
+        </p>
+        <ul class="features">
+          <li>Interfaz rápida e intuitiva para partidas</li>
+          <li>Historial y conteo automático de rondas</li>
+          <li>Ideal para dominó y juegos de mesa</li>
+        </ul>
+        <!-- Reemplaza el href con el enlace real de Scorer en Google Play -->
+        <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Ver en Google Play
+        </a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 <strong>BJDS</strong>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
 
 </body>
 </html>
